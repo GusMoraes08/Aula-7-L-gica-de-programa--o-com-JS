@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiosque de Sorvetes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #00b4db, #0083b0);
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #ffeb3b;
+    }
+    select, input {
+      margin: 10px;
+      padding: 6px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: none;
+    }
+    button {
+      background-color: #ffeb3b;
+      color: #004d40;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 15px;
+    }
+    button:hover {
+      background-color: #ffee58;
+    }
+    #resultado {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 25px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍨 Quiosque de Sorvetes 🍦</h1>
+  <p>Preço fixo do sorvete: <strong>R$ 5,90</strong></p>
+  <label>Escolha o sabor do sorvete:</label><br>
+  <select id="sabor">
+    <option value="Chocolate">Chocolate</option>
+    <option value="Morango">Morango</option>
+    <option value="Baunilha">Baunilha</option>
+    <option value="Limão">Limão</option>
+  </select>
+  <p>Escolha até 2 adicionais (R$ 2,00 cada):</p>
+  <label><input type="checkbox" value="Farofa doce"> Farofa doce</label><br>
+  <label><input type="checkbox" value="Paçoca"> Paçoca</label><br>
+  <label><input type="checkbox" value="Calda de caramelo"> Calda de caramelo</label><br>
+  <label><input type="checkbox" value="Bolacha de chocolate"> Bolacha de chocolate</label><br>
+  <button onclick="calcularPedido()">Finalizar Pedido</button>
+  <div id="resultado"></div>
+  <script>
+    function calcularPedido() {
+      const precoSorvete = 5.90;
+      const precoAdicional = 2.00;
+      const sabor = document.getElementById("sabor").value;
+      const adicionaisSelecionados = document.querySelectorAll('input[type="checkbox"]:checked');
+      if (adicionaisSelecionados.length > 2) {
+        alert("Você pode escolher no máximo 2 adicionais!");
+        return;
+      }
+      let adicionais = [];
+      adicionaisSelecionados.forEach(a => adicionais.push(a.value));
+
+      const total = precoSorvete + (adicionais.length * precoAdicional);
+      document.getElementById("resultado").innerHTML = `
+        <p><strong>Sabor escolhido:</strong> ${sabor}</p>
+        <p><strong>Adicionais:</strong> ${adicionais.length > 0 ? adicionais.join(", ") : "Nenhum"}</p>
+        <p><strong>Total a pagar:</strong> R$ ${total.toFixed(2)}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
